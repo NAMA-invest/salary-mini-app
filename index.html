@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08080c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Cdbysac6D28tkZildUtyZFH9qOH5NOP+p7Et8O2IAU=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bN4yON+nJpZfkV5dRTCmvGlywXO3PA2eBx6oxwtFHUE=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>FUTURIONE · Моя зарплата</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -339,13 +340,14 @@ button,input,select,textarea{letter-spacing:inherit}
 <div class="sectionhead"><h2>Премии</h2><button class="textbtn" data-tab="settings">Настроить %</button></div><div class="card" id="bonusDetails"></div><details class="card monthly-card" id="monthlyDetails"><summary>Дополнительные премии за месяц</summary><p class="note">Выберите способ учета отдельно для каждого вида. Если выбран итог за месяц, записи по сменам по этому виду не прибавляются. Они сохраняются и снова учитываются при возврате к режиму по сменам. Если итог за месяц меньше суммы по сменам, подтвердите нужное количество перед сохранением.</p><form id="monthlyForm"><div id="monthlyFields"></div><p class="error" id="monthlyError" role="alert"></p><button class="btn primary wide" type="submit">Сохранить дополнительные премии</button></form></details>
 </section>
 <section id="shifts" hidden aria-label="Смены"><div class="sectionhead" style="margin-top:5px"><h2>Календарь смен</h2><small>Нажмите на дату</small></div><div class="card calendar"><div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="calgrid" id="calendar"></div><div class="legend"><span><i></i>Есть запись</span><span class="week"><i></i>Выходной</span><span class="hol"><i></i>Праздник</span><span class="night-legend"><i></i>Ночная смена</span></div></div><button class="btn primary wide add" data-add><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить смену</button><button class="btn outline wide import-button" data-import>Вставить график смен</button><div class="sectionhead"><h2>Записи месяца</h2><small id="shiftCount"></small></div><div class="card" id="shiftList"></div><p class="note">На одну дату можно добавить несколько смен. Ночная смена учитывается по дате ее начала.</p></section>
-<section id="settings" hidden aria-label="Настройки"><div class="sectionhead" style="margin-top:5px"><h2>Премия от оклада</h2></div><div class="card premium-card"><div class="premium-top"><div><h3>Процентная премия</h3><small>Считается отдельно от продаж</small></div><div class="bonusvalue" id="percentText">10%</div></div><input id="percent" type="range" min="10" max="30" step="1" value="10" aria-label="Процент премии"><div class="rangeticks"><span>10%</span><span>20%</span><span>30%</span></div><div class="presetrow" id="presets"><button class="preset" data-percent="10">10%</button><button class="preset" data-percent="20">20%</button><button class="preset" data-percent="30">30%</button></div><div class="premium-meta"><div><span>База для премии</span><strong id="percentBaseAmount">0 ₽</strong></div><div><span>Начислится</span><strong id="percentAmount">0 ₽</strong></div></div></div><div class="sectionhead"><h2>Оформление</h2></div><div class="card theme-options" role="group" aria-label="Цветовая тема"><button type="button" class="theme-option" data-select-theme="light" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>Neon Light</button><button type="button" class="theme-option" data-select-theme="neon" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>Neon Dark</button></div><div class="sectionhead"><h2>Тарифы</h2></div><div class="card"><div class="lineitem"><span>Будний день</span><strong>290 ₽/ч</strong></div><div class="lineitem"><span>Суббота и воскресенье</span><strong>310 ₽/ч</strong></div><div class="lineitem"><span>Праздничный будний день</span><strong>580 ₽/ч</strong></div><div class="lineitem"><span>Праздничный выходной</span><strong>620 ₽/ч</strong></div><div class="lineitem"><span>Ночная смена (без премий)</span><strong>2 500 ₽/смена</strong></div><div class="lineitem"><span>Отзыв</span><strong>100 ₽</strong></div><div class="lineitem"><span>Шопер</span><strong>18 ₽</strong></div><div class="lineitem"><span>Продажа чайных</span><strong>99 ₽</strong></div><div class="lineitem"><span>Моти</span><strong>27 ₽</strong></div></div><p class="note">Автоматически учитываются федеральные праздники РФ. Переносы выходных и местные праздники можно указать вручную при внесении смены. Процентная премия берется только с обычной ставки.</p><div class="sectionhead"><h2>Мои данные</h2></div><div class="card settingbuttons"><button id="exportCsv" class="btn outline">Скачать отчет за месяц (CSV)</button><button id="backup" class="btn outline">Сохранить резервную копию (JSON)</button><button id="restore" class="btn outline">Восстановить из копии</button><button id="rawBackup" class="btn outline" hidden>Скачать исходные данные для восстановления</button><input id="file" class="fileinput" type="file" accept=".json,application/json"></div><p class="note">Записи хранятся в этом браузере или WebView Telegram. Синхронизации между устройствами нет. Резервная копия содержит все месяцы; восстановление заменяет текущие записи.</p></section>
+<section id="settings" hidden aria-label="Настройки"><div class="sectionhead" style="margin-top:5px"><h2>Премия от оклада</h2></div><div class="card premium-card"><div class="premium-top"><div><h3>Процентная премия</h3><small>Считается отдельно от продаж</small></div><div class="bonusvalue" id="percentText">10%</div></div><input id="percent" type="range" min="10" max="30" step="1" value="10" aria-label="Процент премии"><div class="rangeticks"><span>10%</span><span>20%</span><span>30%</span></div><div class="presetrow" id="presets"><button class="preset" data-percent="10">10%</button><button class="preset" data-percent="20">20%</button><button class="preset" data-percent="30">30%</button></div><div class="premium-meta"><div><span>База для премии</span><strong id="percentBaseAmount">0 ₽</strong></div><div><span>Начислится</span><strong id="percentAmount">0 ₽</strong></div></div></div><div class="sectionhead"><h2>Оформление</h2></div><div class="card theme-options" role="group" aria-label="Цветовая тема"><button type="button" class="theme-option" data-select-theme="light" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>Neon Light</button><button type="button" class="theme-option" data-select-theme="neon" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>Neon Dark</button></div><div class="sectionhead"><h2>Тарифы</h2></div><div class="card"><div class="lineitem"><span>Будний день</span><strong>290 ₽/ч</strong></div><div class="lineitem"><span>Суббота и воскресенье</span><strong>310 ₽/ч</strong></div><div class="lineitem"><span>Праздничный будний день</span><strong>580 ₽/ч</strong></div><div class="lineitem"><span>Праздничный выходной</span><strong>620 ₽/ч</strong></div><div class="lineitem"><span>Ночная смена (без премий)</span><strong>2 500 ₽/смена</strong></div><div class="lineitem"><span>Отзыв</span><strong>100 ₽</strong></div><div class="lineitem"><span>Шопер</span><strong>18 ₽</strong></div><div class="lineitem"><span>Продажа чайных</span><strong>99 ₽</strong></div><div class="lineitem"><span>Моти</span><strong>27 ₽</strong></div></div><p class="note">Автоматически учитываются федеральные праздники РФ. Переносы выходных и местные праздники можно указать вручную при внесении смены. Процентная премия берется только с обычной ставки.</p><div class="sectionhead"><h2>Мои данные</h2></div><div class="card settingbuttons"><button id="exportCsv" class="btn outline">Скачать отчет за месяц (CSV)</button><button id="backup" class="btn outline">Сохранить резервную копию (JSON)</button><button id="restore" class="btn outline">Восстановить из копии</button><button id="rawBackup" class="btn outline" hidden>Скачать исходные данные для восстановления</button><input id="file" class="fileinput" type="file" accept=".json,application/json"></div><p class="note">Записи хранятся в этом браузере или WebView Telegram. Синхронизации между устройствами нет. Резервная копия содержит все месяцы; восстановление заменяет текущие записи. Обычные JSON и CSV не зашифрованы. Не передавайте эти файлы посторонним.</p></section>
 </main>
 <nav class="nav" aria-label="Разделы"><div class="navinner" data-active="overview"><button data-tab="overview" aria-current="page"><span class="navicon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Обзор</button><button data-tab="shifts"><span class="navicon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg></span>Смены</button><button data-tab="settings"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--surface)"/><circle cx="15" cy="17" r="3" fill="var(--surface)"/></svg></span>Настройки</button></div></nav>
 <dialog id="editor"><form id="shiftForm" class="sheet" novalidate><div class="sheet-header"><div class="handle"></div><div class="sheethead"><div><h2 id="editorTitle">Новая смена</h2><p class="sub" id="editorSubtitle">Укажите часы и продажи</p></div><button type="button" class="iconbtn" id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="sheet-body"><div class="fieldgrid"><div class="field"><label for="date">Дата</label><input id="date" type="date" min="1900-01-01" max="2199-12-31" required></div><div class="field"><label>Тип смены</label><input id="dayType" type="hidden" value="auto"><div id="dayTypePicker" class="type-picker" role="group" aria-label="Тип смены"></div></div></div><div class="typehint" id="typeHint"></div><div id="nightNotice" class="night-notice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><div><small>Фиксированная оплата</small><strong>2 500 ₽</strong><p>За всю смену. Без процентной и дополнительных премий.</p></div></div><div id="dayFields"><div class="field"><label for="hours">Отработано часов</label><input id="hours" inputmode="decimal" placeholder="8,5 или 8:30" autocomplete="off" maxlength="5"><div class="hourchips"><button type="button" data-hours="4">4 ч</button><button type="button" data-hours="6">6 ч</button><button type="button" data-hours="8">8 ч</button><button type="button" data-hours="10">10 ч</button><button type="button" data-hours="12">12 ч</button></div></div><div class="smalltitle">Дополнительные премии</div><p class="note" id="shiftMonthlyNote" hidden></p><div class="countergrid" id="counterGrid"></div></div></div><div class="sheet-footer"><div class="preview"><span id="previewLabel">За смену, без процентной премии</span><strong id="dayPreview">0 ₽</strong></div><p class="error" id="formError" role="alert"></p><button class="btn primary wide" type="submit">Сохранить смену</button><button class="delete" type="button" id="deleteShift" hidden>Удалить запись</button></div></form></dialog>
 <dialog id="dayDialog"><div class="sheet"><div class="sheet-header"><div class="sheethead"><div><h2 id="dayTitle">Смены за день</h2><p class="sub" id="daySubtitle"></p></div><button type="button" class="iconbtn" id="dayClose" aria-label="Закрыть" autofocus>✕</button></div></div><div class="sheet-body"><p class="day-shift-summary">Выберите смену для редактирования или добавьте еще одну.</p><div class="day-shift-list" id="dayShiftList"></div></div><div class="sheet-footer"><button type="button" class="btn primary wide" id="dayAdd">+ Добавить еще смену</button></div></div></dialog>
 <dialog id="importDialog"><div class="sheet"><div class="sheet-header"><div class="handle"></div><div class="sheethead"><div><h2>Импорт графика</h2><p class="sub">Вставьте сообщение целиком</p></div><button class="iconbtn" id="importClose" aria-label="Закрыть" autofocus>✕</button></div></div><div class="sheet-body"><div class="field"><label for="importYear">Год (если не указан в тексте)</label><input id="importYear" type="number" min="1900" max="2199"></div><textarea aria-label="Текст графика смен" class="import-text" id="importText" maxlength="30000" placeholder="График декабрь&#10;Имя Фамилия&#10;&#10;3.12 10-22&#10;4.12 ночь"></textarea><p class="note">На одну дату можно указать несколько строк, например «4.12 10-16» и «4.12 ночь». Совпадающие смены не дублируются. При неоднозначном совпадении измените записи вручную. Остальные смены не удаляются.</p><p id="importError" class="import-error" role="alert"></p><button class="btn outline wide" id="importParse">Проверить график</button><div id="importResult" hidden><div class="import-summary" id="importSummary"></div><div class="import-preview" id="importList"></div></div></div><div class="sheet-footer" id="importFooter" hidden><button class="btn primary wide import-button" id="importSave">Сохранить все смены</button></div></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
+<dialog id="cryptoDialog" aria-labelledby="cryptoTitle"><form class="sheet" id="cryptoForm"><div class="sheet-header"><div class="handle"></div><div class="sheethead"><div><h2 id="cryptoTitle">Защищенная копия</h2><p class="sub" id="cryptoHint"></p></div><button type="button" class="iconbtn" id="cryptoClose" aria-label="Закрыть">×</button></div></div><div class="sheet-body"><div class="field"><label for="cryptoPassword">Пароль</label><input id="cryptoPassword" type="password" autocomplete="off" maxlength="256" required></div><p class="note">Пароль не сохраняется. Без него восстановить защищенную копию невозможно.</p><p class="error" id="cryptoError" role="alert"></p></div><div class="sheet-footer"><button class="btn primary wide" id="cryptoSubmit" type="submit">Продолжить</button></div></form></dialog>
 <script>
 (function(){
 "use strict";
@@ -356,6 +358,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const format_js_1 = require("./shared/format.js");
 const payroll_js_1 = require("./domain/payroll.js");
 const validation_js_1 = require("./domain/validation.js");
+const crypto_js_1 = require("./infrastructure/crypto.js");
 const schedule_js_1 = require("./features/schedule.js");
 const storage_js_1 = require("./infrastructure/storage.js");
 const telegram_js_1 = require("./infrastructure/telegram.js");
@@ -603,7 +606,7 @@ function lockModal() { if (lockedScroll !== null)
     return; lockedScroll = window.scrollY; root.style.setProperty('--locked-scroll', `-${lockedScroll}px`); root.classList.add('modal-open'); document.body.classList.add('modal-open'); }
 function unlockModal() { if (lockedScroll === null)
     return; const y = lockedScroll; lockedScroll = null; root.classList.remove('modal-open'); document.body.classList.remove('modal-open'); root.style.removeProperty('--locked-scroll'); window.scrollTo(0, y); }
-function syncBackButton() { const open = $('editor').open || $('importDialog').open || $('dayDialog').open; if (open)
+function syncBackButton() { const open = $('editor').open || $('importDialog').open || $('dayDialog').open || $('cryptoDialog').open; if (open)
     lockModal();
 else
     unlockModal(); applyViewport(); try {
@@ -620,7 +623,7 @@ function closeEditor() { if ($('editor').open)
 $('close').onclick = closeEditor;
 $('editor').addEventListener('close', syncBackButton);
 try {
-    tg?.BackButton?.onClick(() => { $('importDialog').open ? closeImport() : $('dayDialog').open ? closeDay() : closeEditor(); });
+    tg?.BackButton?.onClick(() => { $('cryptoDialog').open ? closeCrypto() : $('importDialog').open ? closeImport() : $('dayDialog').open ? closeDay() : closeEditor(); });
 }
 catch (e) { }
 $('date').onchange = preview;
@@ -673,27 +676,77 @@ let toastTimer;
 function notify(message, feedback = '') { setText('toast', message); $('toast').dataset.feedback = feedback; $('toast').hidden = false; if (feedback)
     fluidHaptic(feedback); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 2800); }
 (0, themes_js_1.initThemes)({ root, $, tg, storage: { getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) }, storageKey: repo.storageKey, fluidMotion, fluidHaptic });
-$('rawBackup').onclick = () => { if (repo.lastStored !== null)
-    (0, download_js_1.download)('salary-original-' + todayKey + '.json', repo.lastStored, 'application/json'); };
-$('backup').onclick = () => (0, download_js_1.download)('salary-backup-' + todayKey + '.json', JSON.stringify(repo.state, null, 2), 'application/json');
-$('restore').onclick = () => $('file').click();
-$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f)
-    return; try {
-    if (f.size > 5000000)
-        throw Error('too large');
-    const v = (0, validation_js_1.validate)(JSON.parse(await f.text()));
-    if (confirm('Заменить все текущие записи данными из резервной копии?')) {
-        repo.state = v;
-        const ok = persist({ restore: true });
-        render();
-        notify(ok ? 'Резервная копия восстановлена' : 'Копия открыта, но не сохранена на устройстве', ok ? 'success' : 'warning');
-    }
+// Backup handling is transactional: no state replacement before validation and successful storage.
+let cryptoRaw = null, cryptoGeneration = 0, cryptoBusy = false, fileGeneration = 0;
+function clearCrypto() { cryptoGeneration++; cryptoRaw = null; cryptoBusy = false; $('cryptoPassword').value = ''; $('cryptoSubmit').disabled = false; setText('cryptoError', ''); }
+function closeCrypto() { clearCrypto(); if ($('cryptoDialog').open)
+    $('cryptoDialog').close(); syncBackButton(); }
+$('cryptoDialog').addEventListener('close', () => { if (!$('cryptoDialog').open) {
+    clearCrypto();
+    syncBackButton();
+} });
+$('cryptoDialog').addEventListener('cancel', e => { e.preventDefault(); closeCrypto(); });
+$('cryptoClose').onclick = closeCrypto;
+function openCrypto(raw) { if (!(0, crypto_js_1.cryptoAvailable)()) {
+    notify('Расшифрование недоступно. Откройте приложение по HTTPS.', 'warning');
+    return;
+} clearCrypto(); cryptoRaw = raw; setText('cryptoTitle', 'Восстановление копии'); setText('cryptoHint', 'Введите пароль от защищенной копии.'); setText('cryptoSubmit', 'Расшифровать копию'); lockModal(); $('cryptoDialog').showModal(); syncBackButton(); }
+function restoreValidated(next) { if (!discardMonthlyDraft())
+    return false; let expected; try {
+    expected = repo.currentStored();
+}
+catch {
+    notify('Хранилище недоступно. Текущие данные не заменены.', 'warning');
+    return false;
+} if (!confirm('Заменить все текущие записи данными из резервной копии?'))
+    return false; const ok = repo.restoreState(next, expected); render(); notify(ok ? 'Резервная копия восстановлена' : (repo.storageMessage || 'Не удалось сохранить копию. Текущие записи не заменены.'), ok ? 'success' : 'warning'); return ok; }
+$('cryptoForm').onsubmit = async (e) => { e.preventDefault(); if (cryptoBusy || !cryptoRaw)
+    return; const password = $('cryptoPassword').value, raw = cryptoRaw, generation = cryptoGeneration; cryptoBusy = true; $('cryptoSubmit').disabled = true; setText('cryptoError', ''); try {
+    const next = await (0, crypto_js_1.decryptBackup)(raw, password);
+    if (generation !== cryptoGeneration)
+        return;
+    closeCrypto();
+    restoreValidated(next);
 }
 catch (e) {
-    notify('Не удалось прочитать резервную копию', 'warning');
+    if (generation === cryptoGeneration)
+        setText('cryptoError', e instanceof Error ? e.message : 'Не удалось обработать копию.');
 }
 finally {
-    $('file').value = '';
+    if (generation === cryptoGeneration) {
+        cryptoBusy = false;
+        $('cryptoSubmit').disabled = false;
+        $('cryptoPassword').value = '';
+    }
+} };
+$('rawBackup').onclick = () => { if (repo.lastStored !== null && confirm('Исходные данные не зашифрованы. Сохранить файл для восстановления?'))
+    (0, download_js_1.download)('salary-original-' + todayKey + '.json', repo.lastStored, 'application/json'); };
+$('backup').onclick = () => { try {
+    const text = JSON.stringify((0, validation_js_1.validate)(repo.state));
+    if (new TextEncoder().encode(text).length > validation_js_1.MAX_BACKUP_BYTES)
+        throw Error('Копия слишком большая');
+    if (confirm('Обычная копия не зашифрована. Сохранить JSON без пароля?'))
+        (0, download_js_1.download)('salary-backup-' + todayKey + '.json', text, 'application/json');
+}
+catch (e) {
+    notify(e.message, 'warning');
+} };
+$('restore').onclick = () => $('file').click();
+$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f)
+    return; const generation = ++fileGeneration; $('file').value = ''; try {
+    if (f.size > validation_js_1.MAX_ENCRYPTED_BYTES)
+        throw Error('Файл слишком большой (до 7 МБ)');
+    const result = (0, crypto_js_1.readBackupEnvelope)(await f.text());
+    if (generation !== fileGeneration)
+        return;
+    if (result.encrypted)
+        openCrypto(result.raw);
+    else
+        restoreValidated(result.state);
+}
+catch (e) {
+    if (generation === fileGeneration)
+        notify(e instanceof SyntaxError ? 'Неверный формат JSON' : e.message || 'Не удалось прочитать резервную копию', 'warning');
 } };
 $('exportCsv').onclick = () => { const records = monthRecords(), p = currentPercent(), s = (0, payroll_js_1.calculate)(records, p, manualFor()); const money = c => (c / 100).toFixed(2).replace('.', ','); const rows = [['Дата', 'Интервал', 'Тип дня', 'Часы', 'Ставка, руб/ч', 'Оклад, руб', 'Отзывы (запись смены)', 'Шоперы (запись смены)', 'Чайные (запись смены)', 'Моти (запись смены)', 'Учтенная доп. премия смены, руб'], ...records.map(r => { const i = (0, payroll_js_1.dayInfo)(r.date, r.type); return [r.date, r.start !== undefined ? clockText(r.start) + '-' + clockText(r.end) : '', i.label, r.type === 'night' ? '' : String((0, payroll_js_1.durationHours)(r)).replace('.', ','), r.type === 'night' ? '' : i.rate, money((0, payroll_js_1.shiftPay)(r)), ...payroll_js_1.ITEMS.map(x => r[x.key]), money(effectiveShiftExtra(r))]; }), [], ['Вид премии', 'Способ учета', 'Количество', 'Сумма, руб'], ...payroll_js_1.ITEMS.map(x => [x.label, isManual(manualFor(), x.key) ? 'За месяц' : 'По сменам', s.counts[x.key], money(s.counts[x.key] * x.rate * 100)]), [], ['Оклад', money(s.base)], ['Ночные смены', s.nights], ['В том числе оплата ночных смен', money(s.nightPay)], ['База для процентной премии', money(s.percentBase)], ['Процент премии', p + '%'], ['Процентная премия', money(s.percentBonus)], ['Доп. премия', money(s.extra)], ['Первая выплата', money(s.first)], ['Вторая выплата', money(s.pay2)], ['Всего', money(s.total)]]; (0, download_js_1.download)('salary-' + mk() + '.csv', '\uFEFF' + rows.map(r => r.join(';')).join('\r\n'), 'text/csv;charset=utf-8'); };
 let pendingSchedule = null;
@@ -866,50 +919,135 @@ function calculate(records, percent, manual = {}) {
 "domain/validation.js":function(require,module,exports){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.MAX_RECORDS = exports.MAX_ENCRYPTED_BYTES = exports.MAX_BACKUP_BYTES = void 0;
 exports.validate = validate;
+exports.assertNoOverlap = assertNoOverlap;
+exports.parseBackup = parseBackup;
 const payroll_js_1 = require("./payroll.js");
-function validate(raw) { if (!raw || ![1, 2].includes(raw.version) || !raw.records || typeof raw.records !== 'object' || Array.isArray(raw.records) || !raw.bonuses || typeof raw.bonuses !== 'object' || Array.isArray(raw.bonuses))
-    throw Error('Неверный формат копии'); const records = {}, bonuses = {}; for (const [k, v] of Object.entries(raw.records)) {
-    const r = (0, payroll_js_1.cleanRecord)(v);
-    if (k !== r.date && (raw.version !== 2 || !k.startsWith(r.date + '#') || !/^#[2-9]$|^#[1-9]\d+$/.test(k.slice(r.date.length))))
-        throw Error('Неверный идентификатор смены');
-    records[k] = r;
-} for (const [k, v] of Object.entries(raw.bonuses)) {
-    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(k) || !Number.isInteger(v) || v < 10 || v > 30)
-        throw Error('Неверный процент');
-    bonuses[k] = v;
-} const monthlyExtras = {}; if (raw.monthlyExtras !== undefined) {
-    if (!raw.monthlyExtras || typeof raw.monthlyExtras !== 'object' || Array.isArray(raw.monthlyExtras))
-        throw Error('Неверные месячные премии');
-    for (const [k, v] of Object.entries(raw.monthlyExtras)) {
-        if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(k) || !v || typeof v !== 'object' || Array.isArray(v))
-            throw Error('Неверные месячные премии');
-        const clean = {};
-        for (const item of payroll_js_1.ITEMS) {
-            if (Object.prototype.hasOwnProperty.call(v, item.key)) {
-                const count = v[item.key];
-                if (!Number.isInteger(count) || count < 0 || count > 999999)
-                    throw Error('Неверное количество за месяц');
-                clean[item.key] = count;
-            }
-        }
-        if (Object.keys(clean).length)
-            monthlyExtras[k] = clean;
+const MAX_BACKUP_BYTES = 5000000;
+exports.MAX_BACKUP_BYTES = MAX_BACKUP_BYTES;
+const MAX_ENCRYPTED_BYTES = 7000000;
+exports.MAX_ENCRYPTED_BYTES = MAX_ENCRYPTED_BYTES;
+const MAX_RECORDS = 30000;
+exports.MAX_RECORDS = MAX_RECORDS;
+const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v) && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
+const monthKey = k => /^(?:19|20|21)\d{2}-(0[1-9]|1[0-2])$/.test(k);
+function assertNoOverlap(records) {
+    const intervals = Object.values(records).filter(r => r.type !== 'night' && Number.isInteger(r.start)).sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start || a.end - b.end);
+    let prev = null;
+    for (const r of intervals) {
+        if (prev && r.date === prev.date && r.start < prev.end)
+            throw Error('Пересечение смен: ' + r.date + '. Исправьте резервную копию.');
+        prev = r;
     }
-} const confirmations = {}; if (raw.confirmations && typeof raw.confirmations === 'object' && !Array.isArray(raw.confirmations)) {
-    for (const [k, v] of Object.entries(raw.confirmations)) {
-        if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k) && v && typeof v === 'object') {
+}
+function validate(raw) {
+    if (!isObject(raw) || ![1, 2].includes(raw.version) || !isObject(raw.records) || !isObject(raw.bonuses))
+        throw Error('Неверный формат копии');
+    const entries = Object.entries(raw.records);
+    if (entries.length > MAX_RECORDS)
+        throw Error('Слишком много записей');
+    const records = {}, bonuses = {};
+    for (const [k, v] of entries) {
+        if (!isObject(v))
+            throw Error('Некорректная запись');
+        const r = (0, payroll_js_1.cleanRecord)(v);
+        if (k !== r.date && (raw.version !== 2 || !k.startsWith(r.date + '#') || !/^#(?:[2-9]|[1-9]\d{1,8})$/.test(k.slice(r.date.length))))
+            throw Error('Неверный идентификатор смены');
+        records[k] = r;
+    }
+    assertNoOverlap(records);
+    for (const [k, v] of Object.entries(raw.bonuses)) {
+        if (!monthKey(k) || !Number.isInteger(v) || v < 10 || v > 30)
+            throw Error('Неверный процент');
+        bonuses[k] = v;
+    }
+    const monthlyExtras = {};
+    if (raw.monthlyExtras !== undefined) {
+        if (!isObject(raw.monthlyExtras))
+            throw Error('Неверные месячные премии');
+        for (const [k, v] of Object.entries(raw.monthlyExtras)) {
+            if (!monthKey(k) || !isObject(v))
+                throw Error('Неверные месячные премии');
+            const clean = {};
+            for (const item of payroll_js_1.ITEMS) {
+                if (Object.prototype.hasOwnProperty.call(v, item.key)) {
+                    const count = v[item.key];
+                    if (!Number.isInteger(count) || count < 0 || count > 999999)
+                        throw Error('Неверное количество за месяц');
+                    clean[item.key] = count;
+                }
+            }
+            if (Object.keys(clean).length)
+                monthlyExtras[k] = clean;
+        }
+    }
+    const sums = {};
+    for (const r of Object.values(records)) {
+        if (r.type === 'night')
+            continue;
+        const k = r.date.slice(0, 7);
+        if (!sums[k])
+            sums[k] = {};
+        for (const i of payroll_js_1.ITEMS)
+            sums[k][i.key] = (sums[k][i.key] || 0) + r[i.key];
+    }
+    const confirmations = {};
+    if (isObject(raw.confirmations)) {
+        for (const [k, v] of Object.entries(raw.confirmations)) {
+            if (!monthKey(k) || !isObject(v))
+                continue;
             const c = {};
             for (const item of payroll_js_1.ITEMS) {
                 const x = v[item.key];
-                if (x && Number.isInteger(x.shift) && x.shift >= 0 && Number.isInteger(x.count) && x.count >= 0 && x.count < x.shift && monthlyExtras[k]?.[item.key] === x.count)
+                if (isObject(x) && Number.isInteger(x.shift) && Number.isInteger(x.count) && x.count >= 0 && x.count < x.shift && monthlyExtras[k]?.[item.key] === x.count && sums[k]?.[item.key] === x.shift)
                     c[item.key] = { shift: x.shift, count: x.count };
             }
             if (Object.keys(c).length)
                 confirmations[k] = c;
         }
     }
-} return { version: 2, records, bonuses, monthlyExtras, confirmations, importCursor: Number.isSafeInteger(raw.importCursor) && raw.importCursor >= 0 ? raw.importCursor : 0 }; }
+    return { version: 2, records, bonuses, monthlyExtras, confirmations, importCursor: Number.isSafeInteger(raw.importCursor) && raw.importCursor >= 0 ? raw.importCursor : 0 };
+}
+function parseBackup(text) { if (typeof text !== 'string' || text.length > MAX_BACKUP_BYTES || new TextEncoder().encode(text).length > MAX_BACKUP_BYTES)
+    throw Error('Копия слишком большая (до 5 МБ)'); return validate(JSON.parse(text)); }
+
+},
+"infrastructure/crypto.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.encryptBackup = encryptBackup;
+exports.decryptBackup = decryptBackup;
+exports.readBackupEnvelope = readBackupEnvelope;
+exports.cryptoAvailable = cryptoAvailable;
+const validation_js_1 = require("../domain/validation.js");
+const FORMAT = 'futurione-encrypted-backup', VERSION = 1, ITERATIONS = 600000;
+const encoder = new TextEncoder();
+const aad = encoder.encode(FORMAT + ':' + VERSION + ':PBKDF2-SHA256:' + ITERATIONS + ':AES-256-GCM');
+function cryptoAvailable() { return !!globalThis.crypto?.subtle && typeof globalThis.crypto.getRandomValues === 'function'; }
+function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 8192)
+    s += String.fromCharCode(...bytes.subarray(i, i + 8192)); return btoa(s); }
+function unb64(s, max) { if (typeof s !== 'string' || s.length > Math.ceil(max / 3) * 4 || s.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(s))
+    throw Error('Неверный формат защищенной копии'); const a = Uint8Array.from(atob(s), c => c.charCodeAt(0)); if (a.length > max || b64(a) !== s)
+    throw Error('Неверный формат защищенной копии'); return a; }
+async function keyFor(password, salt, usage) { if (!cryptoAvailable())
+    throw Error('Шифрование недоступно в этом браузере. Откройте приложение по HTTPS.'); if (typeof password !== 'string' || !password.length || password.length > 256)
+    throw Error('Неверная длина пароля'); const material = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' }, material, { name: 'AES-GCM', length: 256 }, false, [usage]); }
+async function encryptBackup(state, password) { if (typeof password !== 'string' || password.length < 12)
+    throw Error('Пароль должен содержать не менее 12 символов'); const data = encoder.encode(JSON.stringify((0, validation_js_1.validate)(state))); if (data.length > validation_js_1.MAX_BACKUP_BYTES)
+    throw Error('Копия слишком большая'); if (!cryptoAvailable())
+    throw Error('Шифрование недоступно в этом браузере. Откройте приложение по HTTPS.'); const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const key = await keyFor(password, salt, 'encrypt'); const ciphertext = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, data)); return JSON.stringify({ format: FORMAT, version: VERSION, kdf: 'PBKDF2-SHA256', iterations: ITERATIONS, cipher: 'AES-256-GCM', salt: b64(salt), iv: b64(iv), data: b64(ciphertext) }); }
+function isEncrypted(raw) { return raw?.format === FORMAT; }
+async function decryptBackup(raw, password) { if (!isEncrypted(raw) || raw.version !== VERSION || raw.kdf !== 'PBKDF2-SHA256' || raw.iterations !== ITERATIONS || raw.cipher !== 'AES-256-GCM')
+    throw Error('Неподдерживаемый формат защищенной копии'); const salt = unb64(raw.salt, 16), iv = unb64(raw.iv, 12), data = unb64(raw.data, validation_js_1.MAX_BACKUP_BYTES + 16); if (salt.length !== 16 || iv.length !== 12 || data.length < 16)
+    throw Error('Поврежденная защищенная копия'); const key = await keyFor(password, salt, 'decrypt'); let plain; try {
+    plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, data);
+}
+catch {
+    throw Error('Неверный пароль или копия повреждена');
+} return (0, validation_js_1.parseBackup)(new TextDecoder('utf-8', { fatal: true }).decode(plain)); }
+function readBackupEnvelope(text) { if (typeof text !== 'string' || text.length > validation_js_1.MAX_ENCRYPTED_BYTES || encoder.encode(text).length > validation_js_1.MAX_ENCRYPTED_BYTES)
+    throw Error('Файл слишком большой (до 7 МБ)'); const raw = JSON.parse(text); return isEncrypted(raw) ? { encrypted: true, raw } : { encrypted: false, state: (0, validation_js_1.parseBackup)(text) }; }
 
 },
 "features/schedule.js":function(require,module,exports){
@@ -1097,7 +1235,7 @@ exports.createStorage = createStorage;
 exports.makeStorageKey = makeStorageKey;
 const validation_js_1 = require("../domain/validation.js");
 const payroll_js_1 = require("../domain/payroll.js");
-function makeStorageKey(userId) { return 'salary-mini-v1-' + (userId || 'local'); }
+function makeStorageKey(userId) { const id = typeof userId === 'number' && Number.isSafeInteger(userId) && userId > 0 ? String(userId) : typeof userId === 'string' && /^[1-9]\d{0,15}$/.test(userId) && Number.isSafeInteger(Number(userId)) ? userId : 'local'; return 'salary-mini-v1-' + id; }
 function createStorage(storage, userId) {
     let storageOK = true, storageBlocked = false, lastStored = null, storageMessage = '';
     const storageKey = makeStorageKey(userId);
@@ -1105,7 +1243,7 @@ function createStorage(storage, userId) {
     try {
         lastStored = storage.getItem(storageKey);
         if (lastStored)
-            state = (0, validation_js_1.validate)(JSON.parse(lastStored));
+            state = (0, validation_js_1.parseBackup)(lastStored);
     }
     catch (e) {
         storageOK = false;
@@ -1142,6 +1280,10 @@ function createStorage(storage, userId) {
             throw Error('conflict');
         }
         const next = JSON.stringify(state);
+        if (Object.keys(state.records).length > validation_js_1.MAX_RECORDS || new TextEncoder().encode(next).length > validation_js_1.MAX_BACKUP_BYTES) {
+            storageMessage = 'Данные превышают допустимый размер. Сохраните резервную копию и освободите место.';
+            throw Error('size');
+        }
         storage.setItem(storageKey, next);
         lastStored = next;
         storageOK = true;
@@ -1150,7 +1292,33 @@ function createStorage(storage, userId) {
     catch (e) {
         storageOK = false;
     } return storageOK; }
-    return { storageKey, get state() { return state; }, set state(v) { state = v; }, get storageOK() { return storageOK; }, get storageBlocked() { return storageBlocked; }, get storageMessage() { return storageMessage; }, get lastStored() { return lastStored; }, persist };
+    function restoreState(next, expected) { const previous = state; try {
+        const current = storage.getItem(storageKey);
+        if (current !== expected) {
+            storageOK = false;
+            storageBlocked = true;
+            storageMessage = 'Данные изменились во время восстановления. Повторите операцию.';
+            return false;
+        }
+        const serialized = JSON.stringify(next);
+        const clean = (0, validation_js_1.parseBackup)(serialized);
+        const normalized = JSON.stringify(clean);
+        storage.setItem(storageKey, normalized);
+        state = clean;
+        lastStored = normalized;
+        storageBlocked = false;
+        storageOK = true;
+        storageMessage = '';
+        return true;
+    }
+    catch (e) {
+        state = previous;
+        storageOK = false;
+        storageMessage = 'Не удалось сохранить резервную копию. Текущие записи не заменены.';
+        return false;
+    } }
+    function currentStored() { return storage.getItem(storageKey); }
+    return { storageKey, restoreState, currentStored, get state() { return state; }, set state(v) { state = v; }, get storageOK() { return storageOK; }, get storageBlocked() { return storageBlocked; }, get storageMessage() { return storageMessage; }, get lastStored() { return lastStored; }, persist };
 }
 
 },
@@ -1262,9 +1430,8 @@ function createMotion($) {
                 el.querySelector('.amt-cur').textContent = '';
             }
         }
-        else {
+        else
             el.textContent = value;
-        }
         if (fluidAmounts.has(id) && before && before !== el.textContent && ready) {
             fluidAnimate(el, [{ opacity: .55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }]);
         }
@@ -1319,7 +1486,7 @@ function initThemes({ root, $, tg, storage, storageKey, fluidMotion, fluidHaptic
 
 }
 };
-const deps={"shared/format.js":{},"domain/payroll.js":{"../shared/format.js":"shared/format.js"},"domain/validation.js":{"./payroll.js":"domain/payroll.js"},"features/schedule.js":{"../domain/payroll.js":"domain/payroll.js"},"infrastructure/storage.js":{"../domain/validation.js":"domain/validation.js","../domain/payroll.js":"domain/payroll.js"},"infrastructure/telegram.js":{},"infrastructure/download.js":{},"presentation/motion.js":{},"presentation/themes.js":{},"app.js":{"./shared/format.js":"shared/format.js","./domain/payroll.js":"domain/payroll.js","./domain/validation.js":"domain/validation.js","./features/schedule.js":"features/schedule.js","./infrastructure/storage.js":"infrastructure/storage.js","./infrastructure/telegram.js":"infrastructure/telegram.js","./infrastructure/download.js":"infrastructure/download.js","./presentation/motion.js":"presentation/motion.js","./presentation/themes.js":"presentation/themes.js"}};
+const deps={"shared/format.js":{},"domain/payroll.js":{"../shared/format.js":"shared/format.js"},"domain/validation.js":{"./payroll.js":"domain/payroll.js"},"infrastructure/crypto.js":{"../domain/validation.js":"domain/validation.js"},"features/schedule.js":{"../domain/payroll.js":"domain/payroll.js"},"infrastructure/storage.js":{"../domain/validation.js":"domain/validation.js","../domain/payroll.js":"domain/payroll.js"},"infrastructure/telegram.js":{},"infrastructure/download.js":{},"presentation/motion.js":{},"presentation/themes.js":{},"app.js":{"./shared/format.js":"shared/format.js","./domain/payroll.js":"domain/payroll.js","./domain/validation.js":"domain/validation.js","./infrastructure/crypto.js":"infrastructure/crypto.js","./features/schedule.js":"features/schedule.js","./infrastructure/storage.js":"infrastructure/storage.js","./infrastructure/telegram.js":"infrastructure/telegram.js","./infrastructure/download.js":"infrastructure/download.js","./presentation/motion.js":"presentation/motion.js","./presentation/themes.js":"presentation/themes.js"}};
 const cache=Object.create(null);
 function load(id){if(cache[id])return cache[id].exports;if(!Object.hasOwnProperty.call(modules,id))throw Error("Unknown module "+id);const m={exports:{}};cache[id]=m;modules[id](spec=>{if(!Object.hasOwnProperty.call(deps[id],spec))throw Error("Unknown import "+spec);return load(deps[id][spec]);},m,m.exports);return m.exports;}
 load("app.js");
